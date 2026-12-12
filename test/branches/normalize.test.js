@@ -374,6 +374,32 @@ test("Prerelease branches", (t) => {
   );
 });
 
+test("Maintenance branches - order major ranges by version, not by string", (t) => {
+  const maintenance = [
+    { name: "1.5.x", tags: toTags(["1.0.0", "1.5.0"]) },
+    { name: "2.x", tags: toTags(["1.0.0", "1.5.0", "1.6.0", "2.0.0"]) },
+    {
+      name: "10.x",
+      tags: toTags(["1.0.0", "1.5.0", "1.6.0", "2.0.0", "9.0.0", "10.0.0"]),
+    },
+  ];
+  const release = [
+    {
+      name: "master",
+      tags: toTags(["1.0.0", "1.5.0", "1.6.0", "2.0.0", "9.0.0", "10.0.0", "11.0.0"]),
+    },
+  ];
+
+  t.deepEqual(
+    normalize.maintenance({ maintenance, release }).map(({ name, mergeRange }) => ({ name, mergeRange })),
+    [
+      { name: "1.5.x", mergeRange: ">=1.5.0 <1.6.0" },
+      { name: "2.x", mergeRange: ">=1.6.0 <3.0.0" },
+      { name: "10.x", mergeRange: ">=10.0.0 <11.0.0" },
+    ]
+  );
+});
+
 test('Allow to set channel to "false" to prevent default', (t) => {
   const maintenance = [{ name: "1.x", channel: false, tags: [] }];
   const release = [
