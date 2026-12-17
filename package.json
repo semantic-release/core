@@ -110,7 +110,7 @@
     "publint": "0.3.25",
     "sinon": "22.1.0",
     "tempy": "3.2.0",
-    "testcontainers": "12.2.2",
+    "testcontainers": "12.2.3",
     "testdouble": "4.0.0"
   }
 }
