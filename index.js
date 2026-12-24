@@ -1,7 +1,6 @@
 import { pick } from "lodash-es";
 import { hookStd } from "hook-std";
 import semver from "semver";
-import AggregateError from "aggregate-error";
 import hideSensitive from "./lib/hide-sensitive.js";
 import verify from "./lib/verify.js";
 import getNextVersion from "./lib/get-next-version.js";
