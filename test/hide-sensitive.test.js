@@ -194,3 +194,9 @@ test("Mask common key/auth/webhook env-var names from advisory", (t) => {
     t.false(hideSensitive(env)(`leaked value: ${secretValue}`).includes(secretValue), `${name} should be masked`);
   }
 });
+
+test("Mask the trimmed form of a secret stored with surrounding whitespace", (t) => {
+  const env = { SOME_TOKEN: "  abc@def-secret\n" };
+  t.is(hideSensitive(env)("leaked value: abc@def-secret"), `leaked value: ${SECRET_REPLACEMENT}`);
+  t.is(hideSensitive(env)(`token=${encodeURIComponent("abc@def-secret")}`), `token=${SECRET_REPLACEMENT}`);
+});
